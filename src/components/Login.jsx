@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function Login({ onLogin }) {
+function Login({ onLogin, t }) {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
 
@@ -45,19 +45,19 @@ function Login({ onLogin }) {
                         <input
                             name="username"
                             type="text"
-                            placeholder="Username"
+                            placeholder={t.username}
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                         />
                         <input
                             name="password"
                             type="password"
-                            placeholder="Password"
+                            placeholder={t.password}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
                         <button type="submit" disabled={!isFormValid}>
-                            Login
+                            {t.login}
                         </button>
                     </form>
                 </div >

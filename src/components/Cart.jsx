@@ -1,15 +1,20 @@
 import Product from './Product.jsx'
 
 function Cart(props) {
+
+    const total =
+        props.products.reduce((acc, product) =>
+            acc + (product.price * product.quantity), 0);
+
     return (
         <table className="table">
             <thead>
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Name</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Quantity</th>
-                    <th scope="col">Subtotal</th>
+                    <th scope="col">{props.t.nameCol}</th>
+                    <th scope="col">{props.t.priceCol}</th>
+                    <th scope="col">{props.t.quantityCol}</th>
+                    <th scope="col">{props.t.subtotalCol}</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,6 +28,12 @@ function Cart(props) {
                     />
                 ))}
             </tbody>
+            <tfoot>
+                <tr>
+                    <td colSpan="4" className="text-end fw-bold">{props.t.totalLabel}</td>
+                    <td className="fw-bold">€ {total}</td>
+                </tr>
+            </tfoot>
         </table>
     )
 }
