@@ -1,4 +1,4 @@
-# React Props — Carrello Dinamico
+# React Props - Carrello Dinamico
 
 Questo è un progetto realizzato a **scopo didattico** per il corso di **Web Development** di **Boolean**. L'obiettivo è comprendere i concetti di **props** e **binding dinamico delle variabili** in React.
 
